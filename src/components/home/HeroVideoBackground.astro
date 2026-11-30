@@ -17,7 +17,7 @@
     </div>
   </div>
 
-  <!-- 2. Fast-Streaming HTML5 Background Video with Poster Fallback -->
+  <!-- 2. Fast-Streaming HTML5 Background Video with Responsive Source & Poster Fallback -->
   <video
     id="hero-bg-video"
     class="hero-video-elem"
@@ -27,10 +27,22 @@
     playsinline
     preload="auto"
     poster="/videos/hero-poster.webp"
+    data-src-desktop="/videos/hero-namhan.mp4"
+    data-src-mobile="/videos/hero-namhan-mobile.mp4"
   >
-    <source src="/videos/hero-namhan.mp4" type="video/mp4" />
     Trình duyệt của bạn không hỗ trợ thẻ video HTML5.
   </video>
+  <script is:inline>
+    (function () {
+      var v = document.getElementById('hero-bg-video');
+      if (!v) return;
+      var isMobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+      var targetSrc = isMobile ? v.getAttribute('data-src-mobile') : v.getAttribute('data-src-desktop');
+      if (targetSrc && v.getAttribute('src') !== targetSrc) {
+        v.src = targetSrc;
+      }
+    })();
+  </script>
 
   <!-- 3. Cinematic Vignette & Gradient Scrim for WCAG AAA Text Legibility -->
   <div class="video-scrim-left" aria-hidden="true"></div>
