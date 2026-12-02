@@ -60,6 +60,29 @@ const siteTitle = title.includes(companyInfo.shortName)
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    {!hidePublicNav && (
+      <script is:inline>
+        (function () {
+          try {
+            var p = new URLSearchParams(window.location.search);
+            var qLang = p.get('lang');
+            var lang = (qLang === 'en' || qLang === 'vi') ? qLang : (localStorage.getItem('nhl_lang') || 'vi');
+            if (lang === 'en') {
+              document.documentElement.lang = 'en';
+              document.documentElement.dataset.lang = 'en';
+              document.documentElement.classList.add('i18n-pending');
+              setTimeout(function () {
+                document.documentElement.classList.remove('i18n-pending');
+              }, 350);
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
+    <style is:inline>
+      html.i18n-pending body { opacity: 0; }
+    </style>
   </head>
   <body class={hidePublicNav ? 'admin-layout-body' : ''}>
     <!-- Accessibility Skip Link -->
@@ -79,5 +102,11 @@ const siteTitle = title.includes(companyInfo.shortName)
 
     <!-- Global Footer (Public pages only) -->
     {!hidePublicNav && <SiteFooter />}
+
+    {!hidePublicNav && (
+      <script>
+        import '@/i18n/client-i18n';
+      </script>
+    )}
   </body>
 </html>

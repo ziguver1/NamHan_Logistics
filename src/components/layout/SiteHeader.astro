@@ -24,26 +24,34 @@ const { currentPath = '/' } = Astro.props;
       />
     </a>
 
-    <!-- Mobile Menu Toggle Button (Touch Target >= 44x44px) -->
-    <button
-      type="button"
-      id="mobile-menu-toggle"
-      class="mobile-toggle"
-      aria-expanded="false"
-      aria-controls="primary-navigation"
-      aria-label="Mở menu điều hướng"
-    >
-      <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-      <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-      <span class="sr-only">Menu</span>
-    </button>
+    <!-- Mobile Controls: Language Switcher + Menu Toggle -->
+    <div class="header-mobile-controls">
+      <div class="lang-switcher lang-switcher-mobile" role="group" aria-label="Language / Ngôn ngữ" data-no-i18n>
+        <button type="button" class="lang-btn is-active" data-lang-btn="vi" aria-pressed="true">VN</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+
+      <!-- Mobile Menu Toggle Button (Touch Target >= 44x44px) -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="mobile-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Mở menu điều hướng"
+      >
+        <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
 
     <!-- Navigation Menu (Desktop & Mobile Drawer) -->
     <nav id="primary-navigation" class="site-nav" aria-label="Điều hướng chính">
@@ -81,8 +89,12 @@ const { currentPath = '/' } = Astro.props;
         ))}
       </ul>
 
-      <!-- Header CTA in Nav -->
+      <!-- Header CTA & Language Switcher in Nav -->
       <div class="nav-cta-wrap">
+        <div class="lang-switcher lang-switcher-desktop" role="group" aria-label="Language / Ngôn ngữ" data-no-i18n>
+          <button type="button" class="lang-btn is-active" data-lang-btn="vi" aria-pressed="true">VN</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
         <a href={headerCTA.href} class="btn-header-cta">
           <span>{headerCTA.label}</span>
           <span class="cta-arrow" aria-hidden="true">&rarr;</span>
@@ -600,6 +612,71 @@ const { currentPath = '/' } = Astro.props;
 
     .mobile-drawer-contact {
       display: none;
+    }
+  }
+
+  /* Language Switcher Pill (VN | EN) */
+  .header-mobile-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 9999px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .lang-switcher-desktop {
+    display: none;
+  }
+
+  .lang-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.35rem 0.6rem;
+    min-height: 32px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    line-height: 1;
+  }
+
+  .lang-btn:hover {
+    color: #0b2545;
+  }
+
+  .lang-btn.is-active {
+    background-color: #0b2545;
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(11, 37, 69, 0.25);
+  }
+
+  @media (min-width: 1024px) {
+    .header-mobile-controls {
+      display: none;
+    }
+
+    .nav-cta-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .lang-switcher-desktop {
+      display: inline-flex;
     }
   }
 </style>
